@@ -1,12 +1,8 @@
 import json
 
 
-# Load control statuses from a JSON file and normalize them into a stable ID-to-status map.
-def load_controls(filepath: str) -> dict[str, str]:
-    # Read the JSON payload from disk so we can validate and normalize the structure.
-    with open(filepath, "r", encoding="utf-8") as control_file:
-        payload = json.load(control_file)
-
+# Convert vendor-shaped control data into the common ID-to-status representation.
+def parse_control_payload(payload: object) -> dict[str, str]:
     # Expect the top-level object to contain a `controls` array, since the source format
     # may vary across vendors while the downstream logic wants a common schema.
     controls = payload.get("controls") if isinstance(payload, dict) else None
@@ -37,3 +33,10 @@ def load_controls(filepath: str) -> dict[str, str]:
         )
 
     return control_statuses
+
+
+# Load control statuses from a JSON file using the shared payload validation.
+def load_controls(filepath: str) -> dict[str, str]:
+    with open(filepath, "r", encoding="utf-8") as control_file:
+        payload = json.load(control_file)
+    return parse_control_payload(payload)

@@ -2,3 +2,4 @@ __pycache__/
 .env
 .env.*
 !.env.example
+data/question_review.sqlite3*
